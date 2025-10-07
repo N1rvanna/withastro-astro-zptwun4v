@@ -1,0 +1,120 @@
+@import url(https://db.onlinewebfonts.com/c/b7d5da0824d522d9d27a1896a12c3642?family=Tw+Cen+MT+Std);
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased font-twcen;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-teal-600 text-white px-6 py-2 rounded-full hover:bg-teal-700 transition-colors;
+  }
+
+  .nav-scrolled {
+    @apply bg-white/95 backdrop-blur-md shadow-lg;
+  }
+
+  .nav-transparent {
+    @apply bg-transparent;
+  }
+
+  /* Enhanced Slideshow responsive styles */
+  .slideshow-container {
+    @apply relative w-full;
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile */
+  }
+
+  .slide {
+    @apply absolute inset-0 transition-opacity duration-1000;
+  }
+
+  .slide-image {
+    @apply w-full h-full;
+    /* Improved object-fit handling */
+    @apply object-cover;
+    @screen md {
+      @apply object-cover;
+    }
+  }
+
+  /* First slide specific styles */
+  .slide:first-child .slide-image {
+    @apply object-contain md:object-cover;
+  }
+
+  /* Rest of the styles remain unchanged */
+  .slide-content {
+    @apply absolute inset-0 flex items-center justify-center px-4 sm:px-6 lg:px-8;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+  }
+
+  .slide-text {
+    @apply max-w-4xl mx-auto text-center text-white;
+    @apply pb-8 sm:pb-0;
+  }
+
+  .slide-title {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold;
+    @apply mb-2 sm:mb-4;
+    @apply leading-tight;
+  }
+
+  .slide-subtitle {
+    @apply text-lg sm:text-xl md:text-2xl;
+    @apply mb-2 sm:mb-4;
+    @apply text-white/90;
+  }
+
+  .slide-description {
+    @apply text-base sm:text-lg;
+    @apply mb-4 sm:mb-6;
+    @apply max-w-2xl mx-auto;
+    @apply leading-relaxed;
+    @apply text-white/80;
+  }
+
+  .slide-controls {
+    @apply absolute bottom-4 left-1/2 transform -translate-x-1/2;
+    @apply flex space-x-2 z-10;
+  }
+
+  .slide-indicator {
+    @apply w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-colors;
+    @apply p-2 sm:p-0;
+  }
+
+  .slide-nav-button {
+    @apply absolute top-1/2 transform -translate-y-1/2;
+    @apply bg-white/20 p-2 rounded-full hover:bg-white/30 transition-colors z-10;
+    @apply hidden sm:block;
+    @apply w-12 h-12 flex items-center justify-center;
+  }
+
+  /* Google Maps styles */
+  .gm-style {
+    @apply font-sans;
+  }
+
+  .gm-style-iw {
+    @apply bg-white rounded-lg shadow-lg;
+  }
+
+  .gm-style-iw-content {
+    @apply p-4;
+  }
+}
+
+/* Add slide transition duration */
+.slide-transition {
+  transition: opacity 1000ms ease-in-out;
+}
